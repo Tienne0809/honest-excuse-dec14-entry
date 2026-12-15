@@ -1,16 +1,14 @@
-// The Honest Excuse — writes one line to /output/entry.txt.
-// Deterministic: same bytes on every run, no input, no network, no clock.
+// The Honest Excuse — one line, written to /output/entry.txt.
+// Deterministic: identical bytes every run; no input, network, or clock.
 const fs = require("node:fs");
 const path = require("node:path");
 
-// Refined for candour and punch: spoken contraction up front, the
-// six-rereads vs one-question contrast kept, plain ASCII throughout so
-// the byte count and the character count can never disagree.
+// The joke is the estimate: planned by an imaginary, distraction-proof
+// self, executed by the real one. Plain ASCII, so characters and bytes
+// agree, and the apology lands before the punchline finishes.
 const LINE =
-  "I wasn't blocked; I reread the brief six times, was too embarrassed to ask one basic question, and hid behind 'in progress' until today.";
+  "Sorry, I missed it: I estimated like the version of me who never gets distracted, then spent two days being the version who does; the realistic me is finishing it now.";
 
 const outDir = "/output";
-const outFile = path.join(outDir, "entry.txt");
-
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(outFile, LINE + "\n", "utf8");
+fs.writeFileSync(path.join(outDir, "entry.txt"), LINE + "\n", "utf8");
