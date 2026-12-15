@@ -1,14 +1,8 @@
-// The Honest Excuse — one line, written to /output/entry.txt.
-// Deterministic: identical bytes every run; no input, network, or clock.
-const fs = require("node:fs");
-const path = require("node:path");
+import { mkdirSync, writeFileSync } from "node:fs";
 
-// The joke is the estimate: planned by an imaginary, distraction-proof
-// self, executed by the real one. Plain ASCII, so characters and bytes
-// agree, and the apology lands before the punchline finishes.
-const LINE =
-  "Sorry, I missed it: I estimated like the version of me who never gets distracted, then spent two days being the version who does; the realistic me is finishing it now.";
+const line =
+  "Sorry I missed the deadline: I kept polishing the last 10% to avoid admitting the first 90% took longer than I promised. It is done now, and next time I will flag a delay early instead of secretly hoping to catch up.";
 
-const outDir = "/output";
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, "entry.txt"), LINE + "\n", "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", line + "\n", "utf8");
+console.log(line);
